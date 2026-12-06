@@ -16,6 +16,12 @@ SPECIES = {
     "Buxwaha": [("Indian White-rumped Vulture", 5), ("Tiger", 4),
                 ("Leopard", 3), ("Sloth Bear", 3), ("Chowsingha", 3)],
     "Talabira": [("Asian Elephant", 4), ("Leopard", 3), ("Sloth Bear", 3)],
+    "Upper Lake Bhopal": [("Pallas's Fish-eagle", 4), ("Sarus Crane", 3),
+                          ("Black-necked Stork", 2)],
+    "Wular Lake": [("Common Pochard", 3), ("Lesser Fish-eagle", 2)],
+    "Similipal": [("Tiger", 4), ("Asian Elephant", 4), ("Leopard", 3),
+                  ("Sloth Bear", 3), ("Gaur", 3)],
+
 }
 
 

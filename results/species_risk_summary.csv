@@ -1,6 +1,9 @@
 module,region,change_pct,total_species,max_threat,composite_risk_score,species_priority_rank
 forest,Talabira,-39.25,3,4,0.694,1
 forest,Hasdeo Arand,-6.87,4,4,0.455,3
+forest,Similipal,0.38,5,4,0.42,4
 forest,Buxwaha,46.77,5,5,0.5,2
-water,Sambhar Lake,-0.2,2,2,0.202,1
-water,Kolleru Lake,5.14,2,2,0.2,2
+water,Wular Lake,-35.11,2,3,0.561,1
+water,Upper Lake Bhopal,-18.16,3,4,0.525,2
+water,Sambhar Lake,-0.2,2,2,0.202,3
+water,Kolleru Lake,5.14,2,2,0.2,4

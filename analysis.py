@@ -32,12 +32,21 @@ def analyze_region(module, reg, out_dir="results"):
     region = make_region(reg["lat"], reg["lon"], reg["buffer_km"])
 
     # 1. Images for both years
-    c1 = get_composite(region, cfg.YEAR_BEFORE, *spec["months"])
-    c2 = get_composite(region, cfg.YEAR_AFTER, *spec["months"])
+    months = reg.get("months", spec["months"])   # per-region override (Wular)
+    c1 = get_composite(region, cfg.YEAR_BEFORE, *months)
+    c2 = get_composite(region, cfg.YEAR_AFTER, *months)
 
     # 2. Water / forest pixels
     m1 = spec["index"](c1).gt(spec["threshold"]).unmask(0)
     m2 = spec["index"](c2).gt(spec["threshold"]).unmask(0)
+
+    # Optional elevation cap (Wular Lake): mountain snow also gives MNDWI > 0,
+    # so keep only low-lying pixels (valley floor).
+    if "max_elev" in reg:
+        low = (ee.Image("USGS/SRTMGL1_003").select("elevation")
+               .lt(reg["max_elev"]).unmask(0))
+        m1 = m1.And(low)
+        m2 = m2.And(low)
 
     # 3. Area and change
     a1 = area_km2(m1, region, spec["scale"])
